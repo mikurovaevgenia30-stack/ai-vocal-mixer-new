@@ -1,0 +1,7 @@
+Suggested starting points (manual starting values; adjust by ear):
+- Modern Rap: Low Cut 85 Hz, Presence +2 dB, Comp 0.50, De-Esser 0.35, Saturation 0.15, Reverb 0.08, Delay 0.02
+- Melodic Rap: Low Cut 75 Hz, Presence +1 dB, Comp 0.42, De-Esser 0.30, Saturation 0.10, Reverb 0.18, Delay 0.12
+- Drill: Low Cut 90 Hz, Presence +2.5 dB, Comp 0.58, De-Esser 0.40, Saturation 0.20, Reverb 0.06, Delay 0.04
+- Pop: Low Cut 80 Hz, Presence +1.5 dB, Comp 0.40, De-Esser 0.30, Saturation 0.08, Reverb 0.16, Delay 0.06
+
+These are starting points, not universal settings. Mic, room, performance and arrangement change what works.
