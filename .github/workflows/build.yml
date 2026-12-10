@@ -1,0 +1,37 @@
+name: Build AI Vocal Mixer
+
+on:
+workflow_dispatch:
+push:
+branches:
+- main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+        - name: Checkout
+            uses: actions/checkout@v4
+
+        - name: Setup MSVC
+            uses: ilammy/msvc-dev-cmd@v1
+
+        - name: Install CMake
+            run: choco install cmake --installargs 'ADD_CMAKE_TO_PATH=System' -y
+
+        - name: Download JUCE
+            run: git clone --depth 1 --branch 8.0.6 https://github.com/juce-framework/JUCE.git juce
+
+        - name: Configure
+            run: cmake -S . -B build -DJUCE_DIR="${{ github.workspace }}/juce"
+
+        - name: Build
+            run: cmake --build build --config Release --parallel
+
+        - name: Upload plugin
+            uses: actions/upload-artifact@v4
+              with:
+      name: AI-Vocal-Mixer-Windows-VST3
+      path: build/AIVocalMixer_artefacts/Release/VST3
+      if-no-files-found: error
